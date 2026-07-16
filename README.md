@@ -1,6 +1,8 @@
-# 🤖 AI Terminal Assistant (LLM CLI)
+### OpenAI Implementation (Quota Error Handling)
+![OpenAI Terminal Demonstration](./terminal-screenshot.png)
 
-![Terminal Demonstration](./terminal-screenshot.png)
+### Google Gemini Implementation (Successful Query)
+![Gemini Terminal Demonstration](./terminal-screenshot-gemini.jpeg)
 
 > *A lightweight Command Line Interface (CLI) tool to interact with Large Language Models directly from the terminal.*
 
@@ -16,10 +18,11 @@ The tool handles API communication, parses responses, supports custom model para
 
 ## ✨ Features
 
-- **Direct Terminal Interaction:** Ask questions and get formatted responses straight in your CLI.
+- **Direct Terminal Interaction:** Ask questions and get beautifully formatted responses straight in your CLI.
+- **Multi-Provider Support:** Dedicated scripts for both OpenAI (`llm_cli.py`) and Google Gemini (`gemini_llm_cli.py`).
+- **Dynamic Model Fetching:** Check currently available models for your API key directly via the CLI to avoid deprecation errors.
 - **Parameter Control:** Dynamically adjust the model type and temperature (creativity) via command-line arguments.
-- **Robust Error Handling:** Beautifully formatted error handling for API rate limits (`429 insufficient_quota`) and connection issues.
-- **Extensible Architecture:** Easily swap API providers (e.g., OpenAI, Google Gemini, Groq, or local Ollama models).
+- **Robust Error Handling:** Beautifully formatted error handling for API rate limits (`429 insufficient_quota`), deprecated models (`404 NOT_FOUND`), and connection issues.
 
 ---
 
@@ -61,7 +64,8 @@ pip install -r requirements.txt
 Create a `.env` file in the project root directory:
 
 ```env
-API_KEY=your_api_key_here
+OPENAI_API_KEY=your_openai_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
 ---
@@ -115,7 +119,7 @@ This improves developer experience by providing clear diagnostics and preventing
 
 ### APIs
 - OpenAI REST API
-- Expandable to Gemini / Groq / Ollama integrations
+- Google Gemini API REST Endpoints
 
 ---
 
