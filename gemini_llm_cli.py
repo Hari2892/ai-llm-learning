@@ -36,7 +36,7 @@ def list_gemini_models():
     except Exception as e:
         print(f"❌ Network error: {e}")
 
-def call_gemini(prompt, model="gemini-3.5-flash", temperature=0.7):
+def call_gemini(prompt, model="gemini-3.5-flash-lite", temperature=0.7):
     if not API_KEY:
         return {
             "success": False, 
@@ -54,14 +54,11 @@ def call_gemini(prompt, model="gemini-3.5-flash", temperature=0.7):
     data = {
         "contents": [{
             "parts": [{"text": prompt}]
-        }],
-        "generationConfig": {
-            "temperature": temperature
-        }
+        }]
     }
 
     try:
-        response = requests.post(api_url, headers=headers, json=data, timeout=30)
+        response = requests.post(api_url, headers=headers, json=data, timeout=(10, 120))
 
         try:
             resp_json = response.json()
@@ -98,6 +95,22 @@ def call_gemini(prompt, model="gemini-3.5-flash", temperature=0.7):
             "data": content
         }
 
+    except requests.exceptions.Timeout:
+        return {
+            "success": False,
+            "status": "timeout",
+            "error": "Gemini API request timed out. Please try again.",
+            "code": "request_timeout"
+        }
+
+    except requests.exceptions.ConnectionError as e:
+        return {
+            "success": False,
+            "status": "connection_error",
+            "error": str(e),
+            "code": "connection_error"
+        }
+
     except requests.exceptions.RequestException as e:
         return {
             "success": False,
@@ -113,7 +126,7 @@ def main():
     parser.add_argument("prompt", type=str, nargs="?", help="Prompt to send to LLM (optional if using --list)")
     
     # Default updated to 3.5-flash
-    parser.add_argument("--model", default="gemini-3.5-flash") 
+    parser.add_argument("--model", default="gemini-3.5-flash-lite") 
     parser.add_argument("--temperature", type=float, default=0.7)
     
     # New flag to check available models
