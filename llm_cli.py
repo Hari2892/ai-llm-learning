@@ -7,7 +7,7 @@ import sys
 load_dotenv()
 
 API_KEY = os.getenv("OPENAI_API_KEY") # Make sure to set this in your .env files
-API_URL = "https://api.openai.com/v1/responses" # Updated to the correct endpoint for response
+API_URL = "https://api.openai.com/v1/responses" # Updated to the correct endpoint for responses
 
 def call_llm(prompt, model="gpt-4.1-mini", temperature=0.7):
     headers = {
