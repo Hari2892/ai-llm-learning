@@ -1,0 +1,153 @@
+
+.app-container {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #f4f6fb;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.app-header h1 {
+  color: #202938;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.app-header p {
+  color: #697386;
+}
+
+.chat-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: #344054;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading,
+.error {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.loading {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.error {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.response-container {
+  margin-top: 30px;
+  padding: 25px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.response-container pre {
+  overflow-x: auto;
+  padding: 15px;
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 8px;
+}
+
+.response-container code {
+  overflow-wrap: anywhere;
+}
+
+.response-container pre code {
+  overflow-wrap: normal;
+}
+
+.response-container table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.response-container th,
+.response-container td {
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+@media (max-width: 600px) {
+  .settings {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .chat-container {
+    padding: 18px;
+  }
+
+  .app-header h1 {
+    font-size: 25px;
+  }
+}
